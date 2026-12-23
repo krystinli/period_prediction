@@ -1,0 +1,96 @@
+# Technical documentation — prediction methodology
+
+## 1. Objective and data
+
+Forecast the next menstrual start date, typical bleeding duration, tentative PMS timing and daily mood/energy. This is a small-sample individual time-series problem, not a clinical model.
+
+| Source | Grain | Fields |
+|---|---|---|
+| [period_history.csv](../data/period_history.csv) | Recorded period | year_month, period_start, period_end |
+| [mood_history.csv](../data/mood_history.csv) | Observed date | date, mood, pms, notes |
+
+Missing values are unknown. Pregnancy/childbirth-related gaps are excluded; other long gaps may reflect missing records or delayed starts, not confirmed missed periods. PMS dates are separate observations, not continuous episodes.
+
+## 2. Period forecast — rolling mean baseline
+
+Sort observed start dates chronologically. For each adjacent pair, calculate elapsed days:
+
+`L_i = (start_i - start_(i-1)).days`
+
+Retain intervals of 21–45 days as a modeling heuristic (not a medical normality threshold). This excludes the pregnancy gap and ambiguous longer intervals, but can introduce selection bias. Use the last 12 retained intervals, with equal weights.
+
+`predicted_start = latest_start + round(mean(last_12_lengths))`
+
+### Worked example: January 2027
+
+| Input | Value |
+|---|---|
+| Last start | Dec 22, 2026 |
+| Last 12 lengths | 32, 34, 28, 35, 28, 30, 36, 29, 29, 29, 30, 36 |
+| Sum / sample size | 376 / 12 |
+| Mean | 31.33 days |
+| Rounded mean | 31 days |
+| Predicted start | **Jan 22, 2027** |
+
+The rolling mean is a transparent baseline that adapts to recent changes without needing many parameters. Twelve intervals are a chosen hyperparameter, not an optimized value.
+
+## 3. Prediction uncertainty
+
+Use the minimum and maximum of those same 12 intervals as an empirical planning window:
+
+- Minimum = 28 days → Jan 19.
+- Maximum = 36 days → Jan 27.
+
+This is **not a calibrated prediction interval or confidence interval**. Future starts can fall outside it. A confidence interval for the mean would answer a different question than the uncertainty of a future cycle.
+
+## 4. Period end
+
+For each completed period, calculate inclusive duration:
+
+`duration = (period_end - period_start).days + 1`
+
+Take the median of the most recent 12 completed durations, excluding unfinished records. The median is robust to occasional unusually long or short durations.
+
+`predicted_end = predicted_start + round(median_duration) - 1 day`
+
+Current median = 5 days → Jan 26, 2027.
+
+## 5. PMS forecast — heuristic
+
+The current planning estimate is predicted start minus five days, or Jan 17. Five days is a prior assumption, not an estimate learned from sufficient data.
+
+Recorded PMS observations: Dec 10 and Dec 21, which are 12 and 1 days before Dec 22. Blank PMS records are not negative labels. Two positive observations alone cannot estimate symptom probability or episode duration.
+
+## 6. Mood / energy forecast — provisional cycle-day matching
+
+For each dated observation, calculate cycle day as elapsed days since the latest observed start plus one. The dashboard currently carries forward the only observed mood at each available cycle day:
+
+| Observed date | Cycle day | Observation | Forecast date |
+|---|---:|---|---|
+| Dec 22 | 1 | Tired | Jan 22 😴 |
+| Dec 23 | 2 | Very energetic | Jan 23 ⚡ |
+
+Forecast dates are conditional on the predicted start. One observation per day is insufficient to establish a recurring pattern. No mood is predicted on other days. These are manually applied hypotheses, not trained classifications.
+
+## 7. Evaluation plan
+
+Use rolling-origin backtesting: at each historical start, predict the next start using only earlier records, then compare to the observed next start where the interval is usable. Exclude ambiguous targets; report sample size and selection bias.
+
+- Baselines: previous cycle length, expanding median, trailing mean (3, 6, 12 intervals).
+- Metrics: MAE in days, signed bias (predicted minus actual), empirical window coverage and width.
+- Choose hyperparameters on earlier time-ordered validation data; reserve the latest cycles for testing.
+- For mood/PMS, collect both symptom-present and symptom-absent days plus consistent mood labels. Later estimate cycle-day probabilities with smoothing and evaluate against a majority-class baseline using time-ordered splits. Missing observations remain unknown.
+
+No backtest or model calibration has been performed yet. Do not interpret forecast dates as medical or contraceptive guidance.
+
+## 8. Reproduce
+
+From the repository root:
+
+```bash
+python analysis/analysis.py
+```
+
+The standard-library script prints the numerical period/PMS forecast without changing the root README. The optional `--write-readme` flag writes the legacy text-only dashboard; it is not required for the current visual dashboard. The SVG calendars and mood predictions are currently updated separately and are not regenerated by this script.
+
+See [five-year descriptive analysis](README.md) and [monthly dashboard](../README.md).
