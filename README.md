@@ -25,4 +25,4 @@ Last updated: Dec 23, 2026
 - Other moods: unknown.
 - Estimates only; not contraception guidance.
 
-[Daily mood history](data/mood_history.csv) · [Five-year analysis](analysis/README.md)
+[Daily mood history](data/mood_history.csv) · [Five-year analysis](analysis/README.md) · [Prediction methodology](analysis/TECHNICAL.md)
