@@ -32,7 +32,7 @@ Mean: **5.2 days**; median: **5 days**. 74% lasted exactly five days, and 94% la
 
 ## 3. PMS
 
-Only December 2026 has dated PMS observations: December 10 and 21, respectively 12 and 1 days before the December 22 period. These are separate symptom days, not a continuous range. Blank fields mean unknown, not no symptoms. More records are needed to estimate a PMS pattern.
+Only December 2026 has dated PMS observations: December 10 and 21, respectively 12 and 1 days before the December 22 period. These are separate symptom days, not a continuous range. PMS observations now live in [daily mood history](../data/mood_history.csv). Unlogged days and blank mood fields mean unknown, not no symptoms. More records are needed to estimate a PMS pattern.
 
 ## 4. Method and limitations
 
