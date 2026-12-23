@@ -2,9 +2,12 @@
 
 Last updated: Dec 23, 2026
 
-![December 2026 recorded cycle](calendar/current_month.svg)
-
-![January 2027 predicted cycle](calendar/next_month.svg)
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="calendar/current_month.svg" alt="December 2026 recorded cycle" width="100%"></td>
+    <td width="50%" valign="top"><img src="calendar/next_month.svg" alt="January 2027 predicted cycle" width="100%"></td>
+  </tr>
+</table>
 
 Estimated next period: **Jan 22–26, 2027**. The highlighted pink window represents possible **start dates**, not bleeding duration. Based on the last 12 usable cycle intervals; PMS timing assumes five days before the predicted start. Predictions are estimates, not contraception guidance.
 
