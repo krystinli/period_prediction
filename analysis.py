@@ -14,7 +14,7 @@ def main():
     with (ROOT / "data/period_history.csv").open(newline="") as f:
         rows = list(csv.DictReader(f))
     records = sorted(
-        [(parse(r["period_start"]), parse(r["period_end"]), r["pms_days"])
+        [(parse(r["period_start"]), parse(r["period_end"]))
          for r in rows if r["period_start"]], key=lambda r: r[0])
     if not records:
         raise ValueError("No period start dates recorded")
@@ -22,8 +22,13 @@ def main():
     # Exclude pregnancy/postpartum gap and ambiguous long gaps; do not impute.
     # Other gaps may be missing records or delayed starts, not missed periods.
     valid = [d for d in intervals if 21 <= d <= 45][-12:]
-    durations = [(e - s).days + 1 for s, e, _ in records if e][-12:]
-    start, end, pms = records[-1]
+    durations = [(e - s).days + 1 for s, e in records if e][-12:]
+    start, end = records[-1]
+    with (ROOT / "data/mood_history.csv").open(newline="") as f:
+        mood_rows = list(csv.DictReader(f))
+    pms_days = sorted({parse(r["date"]) for r in mood_rows
+                       if r["pms"].strip().lower() == "yes" and r["date"]
+                       and parse(r["date"]).strftime("%Y-%m") == start.strftime("%Y-%m")})
     fmt = lambda d: d.strftime("%b %d, %Y")
     current = date.today()
     pred = start + timedelta(days=round(mean(valid))) if valid else None
@@ -31,7 +36,7 @@ def main():
     low = start + timedelta(days=min(valid)) if valid else None
     high = start + timedelta(days=max(valid)) if valid else None
     pred_end = pred + timedelta(days=round(median(durations))-1) if pred and durations else None
-    pms_dates = "; ".join(fmt(parse(x.strip())) for x in pms.split(";") if x.strip())
+    pms_dates = "; ".join(fmt(d) for d in pms_days)
     last_cycle = intervals[-1] if intervals and 21 <= intervals[-1] <= 45 else None
     end_text = fmt(end) if end else "Not recorded"
     lines = [
