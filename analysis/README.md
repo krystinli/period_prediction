@@ -41,3 +41,5 @@ Only December 2026 has dated PMS observations: December 10 and 21, respectively 
 - Cycle length is elapsed days between observed starts. Intervals 21–45 days are retained as an analytical heuristic, not a medical normality rule. One 65-day interval ending October 28, 2022 is excluded as ambiguous. The pregnancy/childbirth gap is not treated as a cycle; other gaps may be missing data or delayed starts, not confirmed missed periods.
 - Period duration is inclusive of start and end. SD uses the population formula. No missing values are imputed.
 - Annual intervals are assigned to the year of their ending start date. Estimates are descriptive, not medical advice.
+
+[Technical prediction methodology](TECHNICAL.md) · [Python script](analysis.py)
