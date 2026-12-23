@@ -1,5 +1,7 @@
 # Period Tracker
 
+I'm replacing my period tracking app with this personal data science project to record my cycles, track daily mood and energy, and forecast my next period using my own historical data.
+
 Last updated: Dec 23, 2026
 
 <table>
