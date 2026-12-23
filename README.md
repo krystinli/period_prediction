@@ -9,8 +9,20 @@ Last updated: Dec 23, 2026
   </tr>
 </table>
 
-Estimated next period: **Jan 22–26, 2027**. The highlighted pink window represents possible **start dates**, not bleeding duration. Based on the last 12 usable cycle intervals; PMS timing assumes five days before the predicted start. Predictions are estimates, not contraception guidance.
+### January 2027 · Outlook
 
-**Mood / energy outlook:** 😴 Jan 22 may be a tired day and ⚡ Jan 23 may be an energetic day, if the latest Day 1–2 pattern repeats and the period starts as predicted. This is a very-low-confidence hypothesis based on one observation per cycle day, not a trained model. Other dates remain unknown.
+- **Period:** Jan 22–26 (estimated)
+- **Possible start window:** Jan 19–27
+- **PMS:** Around Jan 17 (five-day assumption)
+- 😴 **Jan 22:** Possibly tired
+- ⚡ **Jan 23:** Possibly energetic
+
+### Prediction notes
+
+- Period forecast: last 12 usable cycle intervals.
+- Pink window: possible start dates, not bleeding duration.
+- Mood forecast: very low confidence; one observation per cycle day, conditional on predicted period start.
+- Other moods: unknown.
+- Estimates only; not contraception guidance.
 
 [Daily mood history](data/mood_history.csv) · [Five-year analysis](analysis/README.md)
